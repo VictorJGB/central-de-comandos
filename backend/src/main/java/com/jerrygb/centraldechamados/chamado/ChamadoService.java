@@ -1,0 +1,38 @@
+package com.jerrygb.centraldechamados.chamado;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class ChamadoService {
+  private final ChamadoRepository chamadoRepository;
+
+  public ChamadoService(ChamadoRepository chamadoRepository) {
+    this.chamadoRepository = chamadoRepository;
+  }
+
+  public Chamado criar(CriarChamadoDTO request) {
+    ChamadoEntity novoChamado = new ChamadoEntity(
+      request.titulo(),
+      request.descricao(),
+      Chamado.Status.ABERTO
+    );
+
+    ChamadoEntity salvo = chamadoRepository.save(novoChamado);
+
+    return new Chamado(
+      salvo.getId(),
+      salvo.getTitulo(),
+      salvo.getDescricao(),
+      salvo.getStatus()
+    );
+  }
+
+  public List<ChamadoEntity> listar(){
+    List<ChamadoEntity> listagem = chamadoRepository.findAll();
+
+    return listagem;
+  }
+
+}

@@ -2,28 +2,36 @@ package com.jerrygb.centraldechamados.chamado;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
 
 @RestController
+@RequestMapping("/api/chamados")
 public class ChamadoController {  
-  Chamado c1 = new Chamado(
-    1L, 
-    "Impressora sem conexão", 
-    "A impressora da recepção não aparece na rede", 
-    Chamado.Status.ABERTO
-  );
-  Chamado c2 = new Chamado(
-    2L, 
-    "Computador sem ligar", 
-    "Computador sem ligar mesmo com cabo de energia conectado", 
-    Chamado.Status.EM_ATENDIMENTO
-  );
+  private final ChamadoService chamadoService;
 
-  @GetMapping("/api/chamados")
-  public List<Chamado> listarChamados () {
-      return List.of(c1, c2);
+  public ChamadoController(ChamadoService chamadoService) {
+    this.chamadoService = chamadoService;
+  }
+
+  @GetMapping("/")
+  public List<ChamadoEntity> listarChamados () {
+      return chamadoService.listar();
     }
   
+  @PostMapping("/")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Chamado criarChamado(@Valid @RequestBody CriarChamadoDTO request) {
+    return chamadoService.criar(request);
+  }
+    
 }
