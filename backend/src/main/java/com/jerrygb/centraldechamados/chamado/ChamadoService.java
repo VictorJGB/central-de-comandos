@@ -1,6 +1,7 @@
 package com.jerrygb.centraldechamados.chamado;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -31,8 +32,12 @@ public class ChamadoService {
 
   public List<ChamadoEntity> listar(){
     List<ChamadoEntity> listagem = chamadoRepository.findAll();
-
     return listagem;
   }
 
+  public Optional<ChamadoEntity> listarPorID(Long Id) {
+    Optional<ChamadoEntity> chamado = chamadoRepository.findById(Id);
+
+    return chamado;
+  }
 }

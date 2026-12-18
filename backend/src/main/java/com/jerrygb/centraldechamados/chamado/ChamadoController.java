@@ -5,14 +5,15 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
-
 
 @RestController
 @RequestMapping("/api/chamados")
@@ -23,12 +24,18 @@ public class ChamadoController {
     this.chamadoService = chamadoService;
   }
 
-  @GetMapping("/")
+  @GetMapping
   public List<ChamadoEntity> listarChamados () {
       return chamadoService.listar();
     }
   
-  @PostMapping("/")
+  @GetMapping("/{id}")
+  public Optional<ChamadoEntity> listarChamadoPorID(@PathVariable("id") Long id) {
+    System.out.println(chamadoService.listarPorID(id));
+    return chamadoService.listarPorID(id);
+  }
+
+  @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public Chamado criarChamado(@Valid @RequestBody CriarChamadoDTO request) {
     return chamadoService.criar(request);
