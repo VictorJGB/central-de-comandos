@@ -29,6 +29,10 @@ public class ChamadoEntity {
     this.status = status;
   }
 
+  public void alterarStatus(Chamado.Status status) {
+    this.status = status;
+  }
+
   public Long getId() {
     return id;
   }

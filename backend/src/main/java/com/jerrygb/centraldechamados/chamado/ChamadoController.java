@@ -9,7 +9,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,8 +28,8 @@ public class ChamadoController {
   }
 
   @GetMapping
-  public List<ChamadoEntity> listarChamados () {
-      return chamadoService.listar();
+  public ResponseEntity<List<ChamadoEntity>> listarChamados () {
+      return ResponseEntity.ok(chamadoService.listar());
     }
   
   @GetMapping("/{id}")
@@ -50,5 +52,12 @@ public class ChamadoController {
   public Chamado criarChamado(@Valid @RequestBody CriarChamadoDTO request) {
     return chamadoService.criar(request);
   }
-    
+ 
+  @PatchMapping("/{id}/status")
+  public ResponseEntity<ChamadoEntity> atualizar(
+    @PathVariable("id") Long id, 
+    @Valid @RequestBody AtualizarChamadoDTO request 
+  ) {
+    return ResponseEntity.of(chamadoService.atualizar(id, request));
+  }
 }

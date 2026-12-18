@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class ChamadoService {
   private final ChamadoRepository chamadoRepository;
@@ -39,5 +41,13 @@ public class ChamadoService {
     Optional<ChamadoEntity> chamado = chamadoRepository.findById(Id);
 
     return chamado;
+  }
+
+  @Transactional
+  public Optional<ChamadoEntity> atualizar(Long id, AtualizarChamadoDTO request) {
+    return chamadoRepository.findById(id).map((chamado) -> {
+      chamado.alterarStatus(request.status());
+      return chamado;
+    });
   }
 }
