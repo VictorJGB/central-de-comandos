@@ -1,6 +1,7 @@
 package com.jerrygb.centraldechamados.chamado;
 
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
 
@@ -30,9 +31,18 @@ public class ChamadoController {
     }
   
   @GetMapping("/{id}")
-  public Optional<ChamadoEntity> listarChamadoPorID(@PathVariable("id") Long id) {
-    System.out.println(chamadoService.listarPorID(id));
-    return chamadoService.listarPorID(id);
+  public ChamadoEntity listarChamadoPorID(@PathVariable("id") Long id) {
+    if (id <= 0) {
+      throw new ResponseStatusException(
+        HttpStatus.BAD_REQUEST,
+        "O ID deve ser maior que zero"
+      );
+    }
+    return chamadoService.listarPorID(id)
+      .orElseThrow(() -> new ResponseStatusException(
+        HttpStatus.NOT_FOUND,
+        "Chamado não encontrado"
+      ));
   }
 
   @PostMapping
