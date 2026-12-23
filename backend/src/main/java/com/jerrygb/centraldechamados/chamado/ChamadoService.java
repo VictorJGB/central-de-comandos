@@ -3,6 +3,8 @@ package com.jerrygb.centraldechamados.chamado;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -32,9 +34,12 @@ public class ChamadoService {
     );
   }
 
-  public List<ChamadoEntity> listar(){
-    List<ChamadoEntity> listagem = chamadoRepository.findAll();
-    return listagem;
+  public Page<ChamadoEntity> listar(Chamado.Status status, Pageable pageable){
+    if (status == null) {
+      return chamadoRepository.findAll(pageable);
+    }
+
+    return chamadoRepository.findByStatus(status, pageable);
   }
 
   public Optional<ChamadoEntity> listarPorID(Long Id) {

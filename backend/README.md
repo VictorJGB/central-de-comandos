@@ -17,7 +17,7 @@ API REST em Java 27 e Spring Boot 4.2, com Maven e PostgreSQL. Consulte o [conte
 
 ## Falta para concluir
 
-- [ ] Padronizar o formato de resposta dos chamados e dos erros. Aplicar a mesma validação de ID positivo no `GET` por ID e no `PATCH`.
+- [x] Padronizar o formato de resposta dos chamados e dos erros. Aplicar a mesma validação de ID positivo no `GET` por ID e no `PATCH`.
 - [ ] Adicionar filtro por status e paginação à listagem da fila, com ordenação definida.
 - [ ] Modelar usuários, perfis de colaborador e técnico, solicitante e técnico responsável pelo chamado.
 - [ ] Implementar login e controle de acesso. O colaborador consulta os próprios chamados e o técnico consulta a fila, assume chamados e altera status. Retirar a liberação temporária das rotas protegidas.

@@ -6,8 +6,11 @@ import org.springframework.web.server.ResponseStatusException;
 import jakarta.validation.Valid;
 
 import java.util.List;
-import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @RestController
@@ -28,8 +32,22 @@ public class ChamadoController {
   }
 
   @GetMapping
-  public ResponseEntity<List<ChamadoEntity>> listarChamados () {
-      return ResponseEntity.ok(chamadoService.listar());
+  public ResponseEntity<PagedModel<ChamadoEntity>> listarChamados (
+    @RequestParam(name = "status", required = false) Chamado.Status status,
+    @RequestParam(name = "page", defaultValue = "0") int page,
+    @RequestParam(name = "size", defaultValue = "10") int size
+  ) {
+      if (page < 0 || size < 1 || size > 100){
+        throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST,
+          "page deve ser igual ou maior que zero e size deve estar entre 1 e 100"
+        );
+      }
+
+      PageRequest pageable = PageRequest.of(page, size, Sort.Direction.DESC, "id");
+      Page<ChamadoEntity> result = chamadoService.listar(status, pageable);
+
+      return ResponseEntity.ok(new PagedModel<>(result));
     }
   
   @GetMapping("/{id}")
@@ -58,6 +76,9 @@ public class ChamadoController {
     @PathVariable("id") Long id, 
     @Valid @RequestBody AtualizarChamadoDTO request 
   ) {
-    return ResponseEntity.of(chamadoService.atualizar(id, request));
+    if (id <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID deve ser maior que zero!");
+    ChamadoEntity chamado = chamadoService.atualizar(id, request)
+      .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Chamado não encontrado"));
+    return ResponseEntity.ok(chamado);
   }
 }
