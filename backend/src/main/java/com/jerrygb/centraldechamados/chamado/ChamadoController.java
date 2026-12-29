@@ -43,6 +43,12 @@ public class ChamadoController {
           "page deve ser igual ou maior que zero e size deve estar entre 1 e 100"
         );
       }
+      if ((long) page * size > Integer.MAX_VALUE) {
+        throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST,
+          "A página solicitada excede o limite de paginação"
+        );
+      }
 
       PageRequest pageable = PageRequest.of(page, size, Sort.Direction.DESC, "id");
       Page<ChamadoEntity> result = chamadoService.listar(status, pageable);

@@ -5,5 +5,5 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ChamadoRepository extends JpaRepository<ChamadoEntity, Long>{
-  Page<ChamadoEntity> findByStatus(Chamado.Status status, Pageable paegable);
+  Page<ChamadoEntity> findByStatus(Chamado.Status status, Pageable pageble);
 }
