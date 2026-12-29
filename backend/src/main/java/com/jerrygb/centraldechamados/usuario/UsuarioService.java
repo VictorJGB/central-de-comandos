@@ -2,8 +2,10 @@ package com.jerrygb.centraldechamados.usuario;
 
 import java.util.Locale;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class UsuarioService {
@@ -16,9 +18,15 @@ public class UsuarioService {
   }
 
   public UsuarioResponseDTO criar(CriarUsuarioDTO request) {
+    String email = request.email().trim().toLowerCase(Locale.ROOT);
+
+    if (usuarioRepository.findByEmail(email).isPresent()) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "Email já cadastrado");
+    }
+
     UsuarioEntity novoUsuario = new UsuarioEntity(
       request.nome(),
-      request.email().trim().toLowerCase(Locale.ROOT),
+      email,
       passwordEncoder.encode(request.senha()),
       Perfil.COLABORADOR
     );
